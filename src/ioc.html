@@ -1,0 +1,30 @@
+<section class="tool" data-tool="ioc">
+  <h1>IOC extractor</h1>
+  <p class="lede">Paste an alert, a report or raw logs. URLs, domains, IPs, emails, hashes and CVEs come out sorted and deduplicated. Defanged input like hxxp and [.] is read correctly.</p>
+  <div class="bench">
+    <div class="card">
+      <h2>Text to scan</h2>
+      <textarea id="i-in" spellcheck="false">[ALERT 2026-12-03 14:20 EST] EDR: suspicious PowerShell on FIN-WS-0412
+Parent: outlook.exe -> powershell.exe -enc ...
+Beacon observed to hxxps://cdn-update[.]example[.]net/api/v2/check.php every 60s
+Second-stage pulled from 203.0.113[.]44 and 198.51.100.17:8443
+Dropped: C:\Users\jdoe\AppData\Local\Temp\invoice_44190.exe
+  SHA256 ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+  MD5    900150983cd24fb0d6963f7d28e17f72
+Lure sent by payments-desk[@]example[.]org; reply-to mismatch noted.
+Possible exploitation of CVE-2024-3400 on edge firewall fw01.corp.example.com
+Analyst: check update.log and config.ini on host.</textarea>
+      <p class="sample">Sample: a made-up EDR alert. <button class="btn" id="i-clear" type="button">Clear</button></p>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <label class="chk"><input type="checkbox" id="i-defang" checked> Defang output</label>
+        <button class="btn pri" id="i-copy" type="button">Copy list</button>
+        <button class="btn" id="i-csv" type="button">Copy CSV</button>
+        <button class="btn" id="i-spl" type="button">Copy Splunk search</button>
+        <button class="btn" id="i-kql" type="button">Copy KQL</button>
+      </div>
+      <div id="i-out" aria-live="polite"></div>
+    </div>
+  </div>
+</section>

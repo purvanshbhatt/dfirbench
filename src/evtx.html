@@ -1,0 +1,30 @@
+<section class="tool" data-tool="evtx">
+  <h1>EVTX viewer for Windows event logs</h1>
+  <p class="lede">Open Windows event logs (.evtx) from Security, System, Sysmon or PowerShell. Events are parsed in your browser, checked for common attacker activity and made searchable.</p>
+  <div class="card" id="e-drop" style="margin-bottom:20px">
+    <div class="row" style="margin:0">
+      <label class="btn pri" for="e-in" style="display:inline-grid;place-items:center">Open .evtx files</label>
+      <input type="file" id="e-in" accept=".evtx" multiple class="vh">
+      <button class="btn" id="e-demo" type="button">Load demo events</button>
+      <span id="e-status" aria-live="polite"></span>
+    </div>
+    <p class="sample">Logs live in C:\Windows\System32\winevt\Logs, or use Event Viewer → Save All Events As. You can also drop files on this box.</p>
+  </div>
+  <div class="bench wide">
+    <div class="card">
+      <h2>Findings</h2><div id="e-find"><p class="empty">Open a log to run the checks.</p></div>
+      <h2 style="margin-top:16px">Most frequent event IDs</h2><div id="e-ids"></div>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <input id="e-q" class="fld" type="search" aria-label="Search events" placeholder="Search: 4625, admin, 10.0.0.5" style="flex:1 1 200px;margin:0">
+        <button class="btn" id="e-all" type="button">Show all</button>
+        <button class="btn" id="e-csv" type="button">Copy CSV</button>
+        <button class="btn" id="e-tl" type="button">Send to timeline</button>
+      </div>
+      <p id="e-count" class="sample" style="margin:0 0 8px"></p>
+      <table class="stack ev" id="e-table"></table>
+      <div class="row"><button class="btn" id="e-more" type="button" hidden>Show 500 more</button></div>
+    </div>
+  </div>
+</section>

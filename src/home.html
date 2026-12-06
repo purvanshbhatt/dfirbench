@@ -1,0 +1,74 @@
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Incident response tools that never upload your evidence</h1>
+      <p class="hero-sub">Six free tools for the first hour of an incident: read Windows event logs, check a phishing email, pull out indicators, build a timeline and hash evidence. They run in your browser tab, and the browser itself blocks every upload.</p>
+      <div class="hero-cta">
+        <a class="cta solid" href="evtx-viewer/">Open the EVTX viewer</a>
+        <a class="cta ghost" href="email-header-analyzer/">Check an email header</a>
+      </div>
+      <p class="hero-note">No account. No limits. Works on Windows, Mac and Linux.</p>
+    </div>
+
+    <figure class="tag" aria-label="Example evidence label: a Security.evtx file collected by your browser, sent to nobody, with zero network requests">
+      <div class="tag-hole" aria-hidden="true"></div>
+      <div class="tag-head"><span>Evidence</span><span class="mono">Case IR-2026-118</span></div>
+      <dl>
+        <div><dt>Item</dt><dd class="fill" style="--d:.5s">Security.evtx, 20.1 MB</dd></div>
+        <div><dt>Collected by</dt><dd class="fill" style="--d:1.1s">Your browser</dd></div>
+        <div><dt>Sent to</dt><dd class="fill" style="--d:1.7s">Nobody</dd></div>
+        <div><dt>Network requests</dt><dd class="fill big" style="--d:2.3s">0</dd></div>
+        <div><dt>Findings</dt><dd class="fill" style="--d:2.9s">Log cleared, password spray, new service</dd></div>
+      </dl>
+      <div class="seal" aria-hidden="true"><span>Sealed in browser</span></div>
+      <figcaption>Example label. Your files get the same treatment.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="facts wrap" aria-label="Why analysts can trust it">
+  <div><strong>0 requests</strong><p>Every page tells the browser to refuse network connections. Open DevTools and watch: nothing goes out.</p></div>
+  <div><strong>Detections built in</strong><p>The EVTX viewer flags log clearing, password spraying, pass-the-hash logons, encoded PowerShell and new services.</p></div>
+  <div><strong>Readable code</strong><p>The tool code is served unminified, so you can read exactly what runs on your evidence.</p></div>
+</section>
+
+<section class="wrap block" id="tools">
+  <h2>The tools</h2>
+  <p class="block-lede">Each one answers one question you get asked during an incident.</p>
+  <ul class="register">{{TOOLS}}</ul>
+</section>
+
+<section class="block flow-band">
+  <div class="wrap">
+    <h2>One incident, start to finish</h2>
+    <p class="block-lede">A user reports a phishing email and their laptop is acting strange. This is the path through DFIR Bench.</p>
+    <ol class="flow">
+      <li><h3>Check the email</h3><p>Paste the headers in the <a href="email-header-analyzer/">email header analyzer</a>. DMARC fails and replies go to another domain.</p></li>
+      <li><h3>Pull the indicators</h3><p>Drop the alert into the <a href="ioc-extractor/">IOC extractor</a> and copy a ready-made Splunk or KQL search for every IP, domain and hash.</p></li>
+      <li><h3>Read the laptop's logs</h3><p>Open its Security and System logs in the <a href="evtx-viewer/">EVTX viewer</a>. It flags the password spray, the logon that worked and the service that was installed.</p></li>
+      <li><h3>Put it in order</h3><p>Send those events to the <a href="log-timeline-builder/">timeline builder</a> with firewall and proxy logs to see the whole attack in UTC.</p></li>
+      <li><h3>Preserve the evidence</h3><p>Hash the collected files in the <a href="evidence-hasher/">evidence hasher</a> and copy the chain-of-custody record into your case notes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap block verify">
+  <div>
+    <h2>Don't take our word for it</h2>
+    <p class="block-lede">Privacy claims are cheap. This one is enforced by your own browser, and you can check it in a minute.</p>
+    <ol>
+      <li>Open any tool and press F12, then pick the Network tab.</li>
+      <li>Drop in a real file or paste real data.</li>
+      <li>Nothing new appears. In the Console, <code>fetch('https://example.com')</code> is refused.</li>
+    </ol>
+    <p><a href="privacy/">Read the full privacy page</a></p>
+  </div>
+  <pre class="policy" aria-label="The Content-Security-Policy every page is served with">{{CSP}}</pre>
+</section>
+
+<section class="wrap block">
+  <h2>Questions</h2>
+  <div class="prose">{{FAQ}}</div>
+</section>
+</main>

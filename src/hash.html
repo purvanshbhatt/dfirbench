@@ -1,0 +1,29 @@
+<section class="tool" data-tool="hash">
+  <h1>Evidence hasher: file hashes and chain of custody</h1>
+  <p class="lede">Drop evidence files to get SHA-1, SHA-256 and SHA-512, then copy a chain-of-custody record. Files are read by your browser and never uploaded.</p>
+  <div class="bench">
+    <div class="card">
+      <h2>Files</h2>
+      <label id="drop" for="f-in" style="display:grid;place-items:center;text-align:center;min-height:160px;border:2px dashed var(--line);border-radius:10px;padding:16px;cursor:pointer">
+        <span><strong>Drop files here</strong><br><span style="color:var(--mute)">or click to choose. Any type, several at once.</span></span>
+      </label>
+      <input type="file" id="f-in" multiple style="position:absolute;opacity:0;width:1px;height:1px">
+      <h2 style="margin-top:18px">Case details</h2>
+      <div style="display:grid;gap:10px">
+        <label>Case ID<input id="c-case" class="fld" value="IR-2026-118"></label>
+        <label>Exhibit / item<input id="c-item" class="fld" value="EX-03 (USB drive, Kingston 32 GB)"></label>
+        <label>Examiner<input id="c-who" class="fld" placeholder="Your name"></label>
+        <label>Notes<input id="c-note" class="fld" placeholder="Where and how it was collected"></label>
+      </div>
+      <p class="sample">Sample case details shown. Replace them with yours.</p>
+    </div>
+    <div class="card">
+      <div id="f-list" aria-live="polite"><p class="empty">No files yet. Hashes appear here as soon as you drop a file.</p></div>
+      <div id="f-rec" hidden>
+        <h2 style="margin-top:16px">Chain-of-custody record</h2>
+        <pre id="f-text" class="mono"></pre>
+        <div class="row"><button class="btn pri" id="f-copy" type="button">Copy record</button></div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+/* DFIR Bench site styles.
+   IDEA: the forensic evidence label. A tamper-seal red marks the brand; graphite and cool label-white carry the page.
+   TYPE: Archivo (self-hosted, OFL) with its width axis: expanded for headings like printed labels, normal for reading.
+   MOTION: one sequence only, the hero label filling in and sealing. Off under prefers-reduced-motion. */
+@font-face{font-family:"Archivo";src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;
+  --bg:light-dark(#f3f5f6,#121519);--panel:light-dark(#fff,#1a1e23);--ink:light-dark(#16191d,#e8ecef);
+  --mute:light-dark(#56606a,#9aa3ac);--line:light-dark(#d5dbdf,#2c3238);
+  --acc:#ff4f00;--seal:#c8102e;--graphite:#1b2026;--paper:#fbfcfc;
+  --bad:light-dark(#b42318,#ff7a6e);--warn:light-dark(#8f5400,#ffb547);--ok:light-dark(#1d7a3a,#5ad17f);--info:light-dark(#2952cc,#8aa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+code,pre,textarea,.mono{font-variant-ligatures:none;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:13.5px}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-stretch:112%;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:inherit;text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+
+/* Top bar */
+.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;font-stretch:118%;text-decoration:none;margin-right:auto;min-height:44px}
+.logo svg{flex:none}
+.links{display:flex;gap:2px;overflow-x:auto;order:3;width:100%}
+.links a{flex:none;padding:10px 12px;min-height:44px;border-radius:8px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+.links a:hover{color:var(--ink)}
+.links a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--seal)}
+@media(min-width:1100px){.links{order:0;width:auto}}
+.coffee{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;background:#ffdd00;color:#16191d;font-weight:700;text-decoration:none;white-space:nowrap}
+.coffee:hover{background:#ffe633}
+.coffee svg{flex:none}
+
+/* Buttons */
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+.cta.solid{background:var(--acc);border-color:var(--acc);color:#16191d}
+.cta.solid:hover{background:#ff6a26;border-color:#ff6a26}
+
+/* Long-form reading on tool, event and info pages */
+.prose{max-width:72ch}
+.prose h2{font-size:clamp(24px,2.6vw,30px);margin:40px 0 12px}
+.prose h3{font-size:19px;margin:24px 0 8px;font-stretch:100%}
+.prose li{margin-bottom:6px}
+.prose table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px}
+.prose th,.prose td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose th{color:var(--mute);font-weight:600;font-size:14px}
+.prose code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.prose pre{background:var(--graphite);color:#e8ecef;border-radius:10px;padding:14px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.guide{padding-block:8px 48px;border-top:1px solid var(--line);margin-top:32px}
+.crumbs{font-size:14px;color:var(--mute);margin-bottom:12px}
+.crumbs a{color:var(--mute)}
+details.qa{border-bottom:1px solid var(--line);padding:4px 0}
+details.qa summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style-position:outside}
+details.qa p{color:var(--ink)}
+.related{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.related a{display:inline-flex;min-height:44px;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;background:var(--panel)}
+.related a:hover{border-color:var(--ink)}
+
+/* Sponsor slot on tool pages: a plain link, no tracking */
+.sponsor-slot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:20px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;font-size:14px;color:var(--mute)}
+.sponsor-slot strong{color:var(--ink)}
+
+/* Footer with the coffee banner */
+.foot{margin-top:56px;background:var(--graphite);color:#d9dee3}
+.foot a{color:#fff}
+.brew{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;padding-block:36px;border-bottom:1px solid #2f363e}
+.brew h2{font-size:clamp(22px,2.4vw,28px);color:#fff}
+.brew p{margin:8px 0 0;color:#b8c0c8;max-width:60ch}
+@media(max-width:700px){.brew{grid-template-columns:minmax(0,1fr)}}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px;padding-block:24px 36px;font-size:15px}
+.foot-links a{text-decoration:none;color:#d9dee3}
+.foot-links a:hover{color:#fff;text-decoration:underline}
+.foot-links span{margin-left:auto;color:#9aa3ac}
+@media(max-width:700px){.foot-links span{margin-left:0;width:100%}}
+@media(max-width:600px){
+  .prose thead{display:none}
+  .prose tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+  .prose td{display:block;border:0;padding:2px 0}
+  .prose td code{overflow-wrap:break-word}
+}
+@media(max-width:420px){.top .coffee{padding:8px 11px;font-size:14px;gap:6px}.logo{font-size:17px}}

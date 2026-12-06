@@ -1,0 +1,35 @@
+<section class="tool" data-tool="timeline">
+  <h1>Log timeline builder</h1>
+  <p class="lede">Paste lines from any logs: syslog, web access logs, CSV exports, JSON lines. Every line is put in time order with its source, and quiet gaps are marked. Start each source with a line like <code>==&gt; auth.log &lt;==</code>, which is what <code>tail -n +1 *.log</code> prints.</p>
+  <div class="bench">
+    <div class="card">
+      <h2>Log lines</h2>
+      <textarea id="t-in" spellcheck="false">==&gt; fw01.log &lt;==
+Dec  3 14:09:58 fw01 kernel: ALLOW TCP 203.0.113.50:51022 -&gt; 10.20.4.12:3389
+Dec  3 14:16:40 fw01 kernel: ALLOW TCP 10.20.4.12:49733 -&gt; 203.0.113.44:443
+Dec  3 14:21:12 fw01 kernel: DENY TCP 10.20.4.12:49801 -&gt; 198.51.100.17:8443
+==&gt; web01-access.log &lt;==
+10.20.4.12 - - [03/Dec/2026:14:15:31 +0000] "GET /api/v2/check.php HTTP/1.1" 200 512 "-" "Mozilla/5.0"
+10.20.4.12 - - [03/Dec/2026:14:16:31 +0000] "GET /api/v2/check.php HTTP/1.1" 200 512 "-" "Mozilla/5.0"
+10.20.4.15 - - [03/Dec/2026:09:02:11 +0000] "GET /index.html HTTP/1.1" 200 3120 "-" "Mozilla/5.0"
+==&gt; edr-export.csv &lt;==
+12/3/2026 2:10:14 PM,FIN-WS-0412,4625,Failed logon for administrator from 203.0.113.50
+12/3/2026 2:12:02 PM,FIN-WS-0412,4624,Logon type 3 for svc_backup from 203.0.113.50
+12/3/2026 2:15:07 PM,FIN-WS-0412,4688,powershell.exe -nop -w hidden -enc SQBFAFgA...
+12/3/2026 2:21:40 PM,FIN-WS-0412,1102,Security log cleared by svc_backup</textarea>
+      <p class="sample">Sample: made-up logs from three sources. Times with no zone are read as UTC, and 12/3/2026 is read month first. <button class="btn" id="t-clear" type="button">Clear</button></p>
+      <label style="display:block;margin-top:10px">Year for syslog lines that have none<input id="t-year" class="fld" inputmode="numeric" maxlength="4"></label>
+    </div>
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <input id="t-q" class="fld" type="search" aria-label="Filter lines" placeholder="Filter lines" style="flex:1 1 180px;margin:0">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600">Mark gaps over
+          <select id="t-gap" class="fld" style="width:auto;margin:0"><option value="300000">5 min</option><option value="900000" selected>15 min</option><option value="3600000">1 hour</option><option value="0">Off</option></select></label>
+        <button class="btn" id="t-csv" type="button">Copy CSV</button>
+      </div>
+      <p id="t-count" class="sample" style="margin:0 0 8px"></p>
+      <table class="stack" id="t-table"></table>
+      <div class="row"><button class="btn" id="t-more" type="button" hidden>Show 1,000 more</button></div>
+    </div>
+  </div>
+</section>

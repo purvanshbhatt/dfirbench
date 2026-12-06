@@ -1,0 +1,68 @@
+/* Home page. The hero is a graphite band holding one evidence label that fills itself in and gets sealed. */
+.hero{background:var(--graphite);color:#e8ecef;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px 56px;align-items:center;padding-block:clamp(40px,7vw,96px)}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,64px);font-stretch:118%;line-height:1.02;color:#fff;max-width:14ch}
+.hero-sub{font-size:clamp(17px,1.6vw,19px);color:#c3cad1;max-width:56ch;margin:20px 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta.ghost{color:#fff;border-color:#5b6670}
+.cta.ghost:hover{border-color:#fff}
+.hero-note{margin:18px 0 0;color:#9aa3ac;font-size:15px}
+
+/* The evidence label */
+.tag{position:relative;margin:0;justify-self:center;width:min(100%,430px);background:var(--paper);color:#16191d;border-radius:6px 6px 6px 22px;padding:26px 24px 24px;box-shadow:0 1px 0 #fff inset,0 24px 60px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.tag-hole{position:absolute;top:18px;right:20px;width:18px;height:18px;border-radius:50%;background:var(--graphite);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),0 0 0 4px #d9dee3}
+.tag-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:0 44px 12px 0;border-bottom:3px solid var(--seal)}
+.tag-head span:first-child{font-size:28px;font-weight:800;font-stretch:125%;color:var(--seal);letter-spacing:.02em}
+.tag-head .mono{font-size:13px;color:#56606a}
+.tag dl{margin:14px 0 0}
+.tag dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #d5dbdf}
+.tag dt{color:#56606a;font-size:14px}
+.tag dd{margin:0;font-weight:700;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:15px}
+.tag dd.big{font-size:22px;line-height:1;color:var(--seal)}
+.tag figcaption{margin-top:16px;font-size:13px;color:#56606a;max-width:50%;min-height:44px}
+/* Ink is written in from left to right, line by line, then the seal lands. Final state is the default, so no-motion users see it at once. */
+.fill{animation:write .55s steps(18,end) var(--d) both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.seal{position:absolute;right:-12px;bottom:18px;transform:rotate(-12deg);animation:stamp .45s cubic-bezier(.2,1.6,.4,1) 3.6s both}
+.seal span{display:block;padding:8px 14px;border:3px solid var(--seal);border-radius:6px;color:var(--seal);font-weight:800;font-stretch:125%;font-size:17px;background:rgba(251,252,252,.85)}
+@keyframes stamp{from{opacity:0;transform:rotate(-12deg) scale(1.8)}to{opacity:1;transform:rotate(-12deg) scale(1)}}
+@media(max-width:480px){.tag{transform:none;padding-inline:18px}.tag-head span:first-child{font-size:24px}.tag dl div{grid-template-columns:minmax(0,1fr);gap:2px}.seal{right:6px;bottom:16px}.seal span{font-size:15px}}
+
+/* Facts strip */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;padding-block:36px;border-bottom:1px solid var(--line)}
+.facts strong{display:block;font-size:21px;font-stretch:112%;margin-bottom:6px}
+.facts p{margin:0;color:var(--mute)}
+@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}}
+
+.block{padding-block:clamp(40px,6vw,72px)}
+.block h2{font-size:clamp(28px,3.4vw,40px)}
+.block-lede{color:var(--mute);font-size:18px;margin:10px 0 28px;max-width:60ch}
+
+/* Tool register: rows like an evidence log, not cards */
+.register{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.register a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr);gap:6px 24px;align-items:baseline;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.register a:hover{background:var(--panel)}
+.register a:hover .t-name{text-decoration:underline;text-decoration-color:var(--seal);text-decoration-thickness:2px}
+.t-name{font-size:20px;font-weight:700;font-stretch:110%}
+.t-ask{font-size:17px}
+.t-in{color:var(--mute);font-size:15px}
+@media(max-width:760px){.register a{grid-template-columns:minmax(0,1fr)}}
+
+/* Incident flow: a real sequence, so it is numbered */
+.flow-band{background:var(--panel);border-block:1px solid var(--line)}
+.flow{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.flow li{counter-increment:step;position:relative;padding-top:52px}
+.flow li::before{content:counter(step);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--graphite);color:#fff;font-weight:800}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:19px;left:46px;right:-16px;height:2px;background:var(--line)}
+.flow h3{font-size:18px;font-stretch:105%;margin-bottom:8px}
+.flow p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:1000px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{padding:0 0 0 56px}.flow li::after{display:none}}
+
+/* Verify */
+.verify{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.verify ol{padding-left:22px;margin:0 0 16px}
+.verify li{margin-bottom:8px}
+.verify code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.policy{margin:0;background:var(--graphite);color:#e8ecef;border-radius:12px;padding:22px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;border-left:6px solid var(--seal)}
+@media(max-width:900px){.verify{grid-template-columns:minmax(0,1fr)}}

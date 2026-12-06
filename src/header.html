@@ -1,0 +1,30 @@
+<section class="tool" data-tool="header">
+  <h1>Email header analyzer</h1>
+  <p class="lede">Paste the raw headers of a suspicious email. You get SPF, DKIM and DMARC results, sender mismatches and the delivery path hop by hop, without sending the email anywhere.</p>
+  <div class="bench">
+    <div class="card">
+      <h2>Raw headers</h2>
+      <label for="h-in" class="sample" style="margin:0 0 8px">In Outlook: File → Properties → Internet headers. In Gmail: ⋮ → Show original.</label>
+      <textarea id="h-in" spellcheck="false">Received: from mx.example.com (mx.example.com [192.0.2.25])
+	by inbox.example.com; Thu, 3 Dec 2026 14:02:19 +0000 (UTC)
+Received: from mail.example.org (mail.example.org [198.51.100.7])
+	by mx.example.com with ESMTPS; Thu, 3 Dec 2026 14:02:17 +0000
+Received: from [203.0.113.9] (unknown [203.0.113.9])
+	by mail.example.org with ESMTPSA; Thu, 3 Dec 2026 14:02:11 +0000
+Authentication-Results: mx.example.com;
+	spf=pass smtp.mailfrom=example.net;
+	dkim=pass header.d=example.net;
+	dmarc=fail (p=reject) header.from=example.com
+DKIM-Signature: v=1; a=rsa-sha256; d=example.net; s=s1; b=dGVzdA==
+Return-Path: &lt;bounce-7781@example.net&gt;
+From: "Northwind Billing" &lt;billing@example.com&gt;
+Reply-To: payments-desk@example.org
+To: ap-team@example.com
+Subject: Overdue invoice #44190 - action required today
+Date: Thu, 3 Dec 2026 14:02:10 +0000
+Message-ID: &lt;a81f.20261203140210@example.net&gt;</textarea>
+      <p class="sample">Sample: a made-up phishing email. Paste yours, or open or drop an .eml file. <label class="btn" for="h-file" style="display:inline-grid;place-items:center">Open .eml</label><input type="file" id="h-file" accept=".eml,.msg,.txt,message/rfc822" class="vh"> <button class="btn" id="h-clear" type="button">Clear</button></p>
+    </div>
+    <div class="card" id="h-out" aria-live="polite"></div>
+  </div>
+</section>

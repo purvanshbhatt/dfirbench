@@ -1,0 +1,12 @@
+<section class="tool" data-tool="jwt">
+  <h1>JWT decoder</h1>
+  <p class="lede">Paste a token from a log, a header or a proxy capture. You see its claims and common security problems. The signature is not verified, because that needs the key.</p>
+  <div class="bench">
+    <div class="card">
+      <h2>Token</h2>
+      <textarea id="j-in" spellcheck="false" style="min-height:200px">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbmFseXN0LTQyIiwicm9sZSI6ImFkbWluIiwiaXNzIjoiaHR0cHM6Ly9zc28uZXhhbXBsZS5jb20iLCJpYXQiOjE3NjQ5MDAwMDAsImV4cCI6MTc2NDkwMzYwMH0.MZ-rId1hsL8d4UXg7QBEFZgpfakOuR9qxHdaBcGHYws</textarea>
+      <p class="sample">Sample: a made-up token signed with the secret "secret". <button class="btn" id="j-clear" type="button">Clear</button></p>
+    </div>
+    <div class="card" id="j-out" aria-live="polite"></div>
+  </div>
+</section>
